@@ -61,14 +61,14 @@ function Header() {
           {open ? "Close" : "Menu"}
         </button>
         <ul id="nav-menu" className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 border-b border-border bg-navy px-4 pb-4 md:static md:flex md:flex-row md:border-0 md:bg-transparent md:p-0`}>
-          {navItems.map((n, i) => (
+          {navItems.map((n) => (
             <li key={n.id}>
               <a
                 href={`#${n.id}`}
                 onClick={() => setOpen(false)}
                 className="block rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-accent"
               >
-                <span className="font-mono text-xs text-primary">0{i}.</span> {n.label}
+                {n.label}
               </a>
             </li>
           ))}
