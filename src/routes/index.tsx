@@ -16,11 +16,12 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const container = "mx-auto max-w-6xl px-4 sm:px-6";
+const container = "mx-auto max-w-6xl px-5 sm:px-8";
+const section = `${container} border-t border-border/60 py-16 sm:py-20 lg:py-24`;
 
 function Label({ n, text }: { n: string; text: string }) {
   return (
-    <p className="font-mono text-sm text-accent">
+    <p className="font-mono text-xs font-medium tracking-widest text-accent sm:text-sm">
       {n} <span className="text-primary">//</span> {text}
     </p>
   );
@@ -28,9 +29,9 @@ function Label({ n, text }: { n: string; text: string }) {
 
 function Heading({ n, label, title }: { n: string; label: string; title: string }) {
   return (
-    <div className="mb-10">
+    <div className="mb-8 max-w-3xl sm:mb-10">
       <Label n={n} text={label} />
-      <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
+      <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{title}</h2>
     </div>
   );
 }
@@ -41,7 +42,8 @@ const stageStyle: Record<Stage, string> = {
   Building: "border-accent/60 text-accent",
 };
 
-const card = "rounded-xl border border-border bg-card transition duration-200 hover:-translate-y-0.5 hover:border-accent/50";
+const card = "rounded-xl border border-border bg-card transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 motion-reduce:transform-none";
+const projectCard = `${card} flex min-h-80 flex-col p-6 sm:p-8`;
 
 function Header() {
   const [open, setOpen] = useState(false);
@@ -104,13 +106,13 @@ function Index() {
       </a>
       <Header />
       <main id="main">
-        <section id="home" className={`${container} grid gap-12 py-20 md:grid-cols-[1.3fr_1fr] md:items-center md:py-28`}>
+        <section id="home" className={`${container} grid gap-12 py-20 sm:py-24 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-16 lg:py-32`}>
           <div>
             <Label n="00" text="home" />
-            <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">
-              Hi, I'm <span className="text-accent">Saba Hameed</span>
+            <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
+              Hi, I'm <span className="mt-2 block text-accent">Saba Hameed</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl">
               A first-semester BS Cyber Security student learning security, networking and web development.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -137,7 +139,7 @@ function Index() {
           </div>
         </section>
 
-        <section id="about" className={`${container} py-20`}>
+        <section id="about" className={section}>
           <Heading n="01" label="about" title="About Me" />
           <div className="grid gap-10 md:grid-cols-[1.5fr_1fr]">
             <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
@@ -155,7 +157,7 @@ function Index() {
           </div>
         </section>
 
-        <section id="education" className={`${container} py-20`}>
+        <section id="education" className={section}>
           <Heading n="02" label="education" title="Education" />
           <article className={`${card} relative p-6 sm:p-8`}>
             <div className="absolute inset-y-6 left-0 w-1 rounded-r bg-accent" aria-hidden="true" />
@@ -170,7 +172,7 @@ function Index() {
           </article>
         </section>
 
-        <section id="skills" className={`${container} py-20`}>
+        <section id="skills" className={section}>
           <Heading n="03" label="skills" title="Skills I'm Developing" />
           <div className="grid gap-5 md:grid-cols-3">
             {skillGroups.map((g) => (
@@ -192,36 +194,36 @@ function Index() {
           </p>
         </section>
 
-        <section id="projects" className={`${container} py-20`}>
+        <section id="projects" className={section}>
           <Heading n="04" label="projects" title="Projects" />
           <div className="grid gap-6 md:grid-cols-2">
-            <article className={`${card} flex flex-col p-6`}>
+            <article className={projectCard}>
               <p className="font-mono text-xs text-primary">CS181L ICT Lab</p>
-              <h3 className="mt-2 text-xl font-bold">Personal Portfolio Website</h3>
-              <p className="mt-2 flex-1 text-muted-foreground">A responsive single-page portfolio built for the CS181L ICT Lab to introduce myself and share my learning journey.</p>
-              <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
+              <h3 className="mt-3 text-xl font-bold leading-snug tracking-tight">Personal Portfolio Website</h3>
+              <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">A responsive single-page portfolio built for the CS181L ICT Lab to introduce myself and share my learning journey.</p>
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
                 {["HTML", "CSS", "JavaScript", "GitHub", "Netlify"].map((t) => (
                   <li key={t} className="rounded bg-secondary px-2 py-0.5 font-mono text-xs text-secondary-foreground">{t}</li>
                 ))}
               </ul>
               <a href="#home" className="mt-6 w-fit rounded-md border border-accent px-4 py-2 text-sm font-semibold text-accent transition hover:bg-accent/10">View Project ↗</a>
             </article>
-            <article className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-border p-8 text-center">
-              <p className="font-mono text-sm text-primary">// future project</p>
-              <h3 className="mt-2 font-semibold">Next project coming soon</h3>
-              <p className="mt-2 text-sm text-muted-foreground">New lab work will be added here as it's completed.</p>
+            <article className={`${projectCard} border-dashed`}>
+              <p className="font-mono text-xs text-primary">// future project</p>
+              <h3 className="mt-3 text-xl font-bold leading-snug tracking-tight">Next project coming soon</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">New lab work will be added here as it's completed.</p>
             </article>
           </div>
         </section>
 
-        <section id="certifications" className={`${container} py-20`}>
+        <section id="certifications" className={section}>
           <Heading n="05" label="certifications" title="Certifications & Achievements" />
           <div className="rounded-xl border-2 border-dashed border-border p-8 text-center">
             <p className="font-mono text-accent">Coming soon</p>
           </div>
         </section>
 
-        <section id="contact" className={`${container} py-20`}>
+        <section id="contact" className={section}>
           <Heading n="06" label="contact" title="Get in Touch" />
           <p className="max-w-xl text-muted-foreground">Instructors, classmates and internship reviewers are welcome to reach out.</p>
           <div className={`${card} mt-8 grid max-w-xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4`}>
