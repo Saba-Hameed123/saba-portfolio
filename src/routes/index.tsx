@@ -55,20 +55,20 @@ function Header() {
         </a>
         <button
           type="button"
-          className="rounded-md border border-border px-3 py-1.5 text-sm md:hidden"
+          className="min-h-11 rounded-md border border-border px-3 py-1.5 text-sm md:hidden"
           aria-expanded={open}
           aria-controls="nav-menu"
           onClick={() => setOpen((o) => !o)}
         >
           {open ? "Close" : "Menu"}
         </button>
-        <ul id="nav-menu" className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 border-b border-border bg-navy px-4 pb-4 md:static md:flex md:flex-row md:border-0 md:bg-transparent md:p-0`}>
+        <ul id="nav-menu" className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] flex-col gap-1 overflow-y-auto border-b border-border bg-navy px-4 pb-4 md:static md:flex md:max-h-none md:flex-row md:overflow-visible md:border-0 md:bg-transparent md:p-0`}>
           {navItems.map((n) => (
             <li key={n.id}>
               <a
                 href={`#${n.id}`}
                 onClick={() => setOpen(false)}
-                className="block rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-accent"
+                className="flex min-h-11 items-center rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-accent md:block md:min-h-0"
               >
                 {n.label}
               </a>
