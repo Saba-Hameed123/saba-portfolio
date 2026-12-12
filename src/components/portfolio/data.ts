@@ -58,3 +58,6 @@ export const socialLinks: { label: string; href: string; icon: LucideIcon }[] = 
 ];
 
 export const projectRepoLink = "https://github.com/Saba-Hameed123/saba-portfolio12";
+
+// Lines the Home typing animation cycles through, in order.
+export const heroRoles = ["BS Cyber Security Student", "Networking Enthusiast", "Web Development Learner"];

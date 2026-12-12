@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { Hero } from "@/components/portfolio/Hero";
 import { navItems, skillGroups, interests, socialLinks, projectRepoLink, type Stage } from "@/components/portfolio/data";
 
 export const Route = createFileRoute("/")({
@@ -93,38 +94,7 @@ function Index() {
       </a>
       <Header />
       <main id="main">
-        <section id="home" className={`${container} grid gap-12 py-20 sm:py-24 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-16 lg:py-32`}>
-          <div>
-            <Label n="00" text="home" />
-            <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
-              Hi, I'm <span className="mt-2 block text-accent">Saba Hameed</span>
-            </h1>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              A BS Cyber Security student learning security, networking and web development.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#projects" className="rounded-md bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition hover:bg-foreground">View Projects</a>
-              <a href="#contact" className="rounded-md border border-primary px-5 py-3 text-sm font-semibold text-primary transition hover:bg-primary/10">Contact Me</a>
-            </div>
-          </div>
-          <div className="surface-ink overflow-hidden rounded-xl border border-border bg-navy shadow-2xl">
-            <div className="flex items-center gap-2 border-b border-border px-4 py-3" aria-hidden="true">
-              <span className="h-3 w-3 rounded-full bg-destructive/80" />
-              <span className="h-3 w-3 rounded-full bg-primary/60" />
-              <span className="h-3 w-3 rounded-full bg-accent/70" />
-              <span className="ml-2 font-mono text-xs text-muted-foreground">terminal</span>
-            </div>
-            <div className="p-5 font-mono text-sm leading-7">
-              <p><span className="text-accent">$</span> whoami</p>
-              <p className="text-muted-foreground">saba_hameed</p>
-              <p className="mt-2"><span className="text-accent">$</span> cat profile.txt</p>
-              <p><span className="text-primary">program:</span> BS Cyber Security</p>
-              <p><span className="text-primary">semester:</span> First</p>
-              <p><span className="text-primary">university:</span> Air University, Islamabad</p>
-              <p className="mt-2"><span className="text-accent">$</span> <span className="animate-pulse">_</span></p>
-            </div>
-          </div>
-        </section>
+        <Hero container={container} />
 
         <section id="about" className={section}>
           <Heading n="01" label="about" title="About Me" />

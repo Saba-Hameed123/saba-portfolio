@@ -34,6 +34,7 @@
   --color-navy-foreground: var(--navy-foreground);
   --color-skill: var(--skill);
   --color-sage: var(--sage);
+  --color-forest-soft: var(--forest-soft);
   --color-peach: var(--peach);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -114,6 +115,8 @@
   --navy: oklch(0.298 0.016 163.6);
   --navy-foreground: oklch(0.965 0.010 87.5);
   --skill: oklch(0.456 0.087 60.0);
+  /* Lightest green that still passes 3:1 as large text on the page background. */
+  --forest-soft: oklch(0.6 0.075 160);
   --sage: oklch(0.733 0.053 154.6);
   --peach: oklch(0.856 0.071 62.5);
 }
@@ -178,4 +181,34 @@ section[id] { scroll-margin-top: 5rem; }
   --primary: var(--peach);
   --border: oklch(0.965 0.010 87.5 / 22%);
   color: var(--foreground);
+}
+
+/* Home hero: background, avatar ring and load-in motion. */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--accent) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--accent) 9%, transparent) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
+}
+.hero-ring { background: conic-gradient(from 140deg, var(--sage), var(--peach), var(--accent), var(--sage)); }
+.hero-glow { opacity: 0.55; animation: hero-glow 5s ease-in-out infinite alternate; }
+.hero-orb { animation: hero-float 22s ease-in-out infinite alternate; }
+.hero-orb-slow { animation-duration: 30s; }
+.hero-orb-reverse { animation-direction: alternate-reverse; animation-duration: 26s; }
+.hero-fade { animation: hero-fade 0.8s ease-out both; }
+@keyframes hero-float {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(3rem, -2.5rem, 0) scale(1.12); }
+}
+@keyframes hero-glow {
+  from { opacity: 0.35; }
+  to { opacity: 0.7; }
+}
+@keyframes hero-fade {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow, .hero-orb, .hero-fade { animation: none; }
 }
