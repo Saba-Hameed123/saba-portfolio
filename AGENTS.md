@@ -35,8 +35,9 @@ use the editor.
 ## Color theme
 - All colors come from tokens in `src/styles.css`; components never hard-code colors. Why: one place to retheme.
 - Text-colored tokens (`accent`, `primary`, `skill`, `muted-foreground`) must pass WCAG AA on the page background; purely decorative tints use `sage` and `peach` (borders, chip fills) with a text token on top. Why: the light decorative shades fail as text.
-- Dark panels (terminal card, footer) add the `surface-ink` class, which re-points text and accent tokens for a dark surface. Why: keeps component classes identical on light and dark surfaces.
+- Dark panels (footer) add the `surface-ink` class, which re-points text and accent tokens for a dark surface. Why: keeps component classes identical on light and dark surfaces.
 
 ## Home hero
+- The hero terminal card is a light glass card; its window dots use the decorative `dot-*` tokens, never as text. Why: those shades fail contrast.
 - The Home section lives in `src/components/portfolio/Hero.tsx`; its motion (orbs, ring glow, fade-in) is CSS in `src/styles.css` and is switched off under `prefers-reduced-motion`. Why: keeps the animated part isolated from the other sections.
 - Timed text (the typing line) starts only after mount when motion is allowed and always has a visible pause button; its phrases come from `heroRoles` in `data.ts`. Why: accessibility and one source for the copy.

@@ -36,6 +36,9 @@
   --color-sage: var(--sage);
   --color-forest-soft: var(--forest-soft);
   --color-peach: var(--peach);
+  --color-dot-teal: var(--dot-teal);
+  --color-dot-rose: var(--dot-rose);
+  --color-dot-lavender: var(--dot-lavender);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -119,6 +122,10 @@
   --forest-soft: oklch(0.6 0.075 160);
   --sage: oklch(0.733 0.053 154.6);
   --peach: oklch(0.856 0.071 62.5);
+  /* Terminal window dots: decorative only, never text. */
+  --dot-teal: oklch(0.78 0.07 190);
+  --dot-rose: oklch(0.8 0.08 15);
+  --dot-lavender: oklch(0.78 0.07 300);
 }
 
 .dark {
@@ -197,6 +204,8 @@ section[id] { scroll-margin-top: 5rem; }
 .hero-orb-slow { animation-duration: 30s; }
 .hero-orb-reverse { animation-direction: alternate-reverse; animation-duration: 26s; }
 .hero-fade { animation: hero-fade 0.8s ease-out both; }
+.hero-bob { animation: hero-bob 6s ease-in-out infinite alternate; }
+.hero-blink { animation: hero-blink 1.1s steps(1, end) infinite; }
 @keyframes hero-float {
   from { transform: translate3d(0, 0, 0) scale(1); }
   to { transform: translate3d(3rem, -2.5rem, 0) scale(1.12); }
@@ -205,10 +214,17 @@ section[id] { scroll-margin-top: 5rem; }
   from { opacity: 0.35; }
   to { opacity: 0.7; }
 }
+@keyframes hero-bob {
+  from { transform: translateY(0.4rem); }
+  to { transform: translateY(-0.4rem); }
+}
+@keyframes hero-blink {
+  50% { opacity: 0; }
+}
 @keyframes hero-fade {
   from { opacity: 0; transform: translateY(0.75rem); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-glow, .hero-orb, .hero-fade { animation: none; }
+  .hero-glow, .hero-orb, .hero-fade, .hero-bob, .hero-blink { animation: none; }
 }
