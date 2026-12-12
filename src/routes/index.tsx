@@ -37,9 +37,11 @@ function Heading({ n, label, title }: { n: string; label: string; title: string 
 }
 
 const stageStyle: Record<Stage, string> = {
-  Learning: "border-border text-muted-foreground",
-  Practicing: "border-primary/50 text-primary",
-  Building: "border-accent/60 text-accent",
+  Learning: "border-accent/45 text-accent",
+  Exploring: "border-accent/45 bg-accent/10 text-accent",
+  Practicing: "border-skill/45 text-skill",
+  "Building Projects": "border-skill/45 bg-skill/10 text-skill",
+  "Using Daily": "border-skill/60 bg-skill/15 text-skill",
 };
 
 const card = "rounded-xl border border-border bg-card transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 motion-reduce:transform-none";
@@ -174,15 +176,26 @@ function Index() {
 
         <section id="skills" className={section}>
           <Heading n="03" label="skills" title="Skills I'm Developing" />
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {skillGroups.map((g) => (
-              <article key={g.title} className={`${card} p-6`}>
-                <h3 className="font-mono text-sm uppercase tracking-widest text-accent">{g.title}</h3>
-                <ul className="mt-4 space-y-3">
-                  {g.skills.map((s) => (
-                    <li key={s.name} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-                      <span className="min-w-0">{s.name}</span>
-                      <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium ${stageStyle[s.stage]}`}>{s.stage}</span>
+              <article key={g.title} className="flex h-full flex-col rounded-2xl border border-border bg-navy p-6 sm:p-7">
+                <div className="flex items-center gap-4">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-accent/30 bg-accent/10 text-accent" aria-hidden="true">
+                    <g.icon className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-bold leading-snug tracking-tight">{g.title}</h3>
+                    <p className="mt-1 font-mono text-xs tracking-wide text-muted-foreground">{g.subtitle}</p>
+                  </div>
+                </div>
+                <ul className="mt-5">
+                  {g.skills.map((s, i) => (
+                    <li
+                      key={s.name}
+                      className={`flex items-center justify-between gap-x-3 py-3 ${i > 0 ? "border-t border-border/70" : ""}`}
+                    >
+                      <span className="min-w-0 flex-1 break-words">{s.name}</span>
+                      <span className={`shrink-0 rounded-full border px-3 py-1 font-mono text-xs ${stageStyle[s.stage]}`}>{s.stage}</span>
                     </li>
                   ))}
                 </ul>
@@ -190,7 +203,7 @@ function Index() {
             ))}
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
-            <span className="text-foreground">Learning</span> = studying the basics · <span className="text-primary">Practicing</span> = using it in exercises · <span className="text-accent">Building</span> = using it in real projects
+            <span className="text-accent">Learning</span> = studying the basics · <span className="text-accent">Exploring</span> = trying it out · <span className="text-skill">Practicing</span> = using it in exercises · <span className="text-skill">Building Projects</span> = using it in real projects · <span className="text-skill">Using Daily</span> = part of everyday work
           </p>
         </section>
 

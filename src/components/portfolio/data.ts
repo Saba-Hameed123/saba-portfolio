@@ -1,3 +1,5 @@
+import { Globe, ShieldCheck, Wrench, type LucideIcon } from "lucide-react";
+
 export const navItems = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
@@ -8,17 +10,38 @@ export const navItems = [
   { id: "contact", label: "Contact" },
 ] as const;
 
-export type Stage = "Learning" | "Practicing" | "Building";
+export type Stage = "Learning" | "Exploring" | "Practicing" | "Building Projects" | "Using Daily";
 
-export const skillGroups: { title: string; skills: { name: string; stage: Stage }[] }[] = [
-  { title: "Web", skills: [{ name: "HTML", stage: "Building" }, { name: "CSS", stage: "Building" }] },
-  { title: "Programming", skills: [{ name: "Basic JavaScript", stage: "Learning" }] },
+export const skillGroups: {
+  title: string;
+  subtitle: string;
+  icon: LucideIcon;
+  skills: { name: string; stage: Stage }[];
+}[] = [
   {
-    title: "Tools",
+    title: "Web Technologies",
+    subtitle: "Front-end basics",
+    icon: Globe,
     skills: [
-      { name: "GitHub", stage: "Practicing" },
-      { name: "Netlify", stage: "Practicing" },
-      { name: "AI-assisted development", stage: "Practicing" },
+      { name: "HTML", stage: "Building Projects" },
+      { name: "CSS", stage: "Building Projects" },
+      { name: "JavaScript", stage: "Learning" },
+    ],
+  },
+  {
+    title: "Cyber Security",
+    subtitle: "Security fundamentals",
+    icon: ShieldCheck,
+    skills: [{ name: "Cyber Security Fundamentals", stage: "Learning" }],
+  },
+  {
+    title: "Tools & Workflow",
+    subtitle: "Everyday tools",
+    icon: Wrench,
+    skills: [
+      { name: "GitHub", stage: "Learning" },
+      { name: "Netlify", stage: "Learning" },
+      { name: "AI-Assisted Development", stage: "Exploring" },
     ],
   },
 ];

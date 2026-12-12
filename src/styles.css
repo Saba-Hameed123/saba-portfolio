@@ -32,6 +32,7 @@
 @theme inline {
   --color-navy: var(--navy);
   --color-navy-foreground: var(--navy-foreground);
+  --color-skill: var(--skill);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -110,6 +111,7 @@
   --sidebar-ring: oklch(0.704 0.04 256.788);
   --navy: oklch(0.14 0.04 262);
   --navy-foreground: oklch(0.97 0.01 250);
+  --skill: oklch(0.78 0.15 155);
 }
 
 .dark {
@@ -146,6 +148,7 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+  --skill: oklch(0.78 0.15 155);
 }
 
 @layer base {
