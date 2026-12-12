@@ -37,11 +37,11 @@ function Heading({ n, label, title }: { n: string; label: string; title: string 
 }
 
 const stageStyle: Record<Stage, string> = {
-  Learning: "border-accent/45 text-accent",
-  Exploring: "border-accent/45 bg-accent/10 text-accent",
-  Practicing: "border-skill/45 text-skill",
-  "Building Projects": "border-skill/45 bg-skill/10 text-skill",
-  "Using Daily": "border-skill/60 bg-skill/15 text-skill",
+  Learning: "border-sage text-accent",
+  Exploring: "border-sage bg-sage/20 text-accent",
+  Practicing: "border-peach text-skill",
+  "Building Projects": "border-peach bg-peach/40 text-skill",
+  "Using Daily": "border-peach bg-peach/60 text-skill",
 };
 
 const card = "rounded-xl border border-border bg-card transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 motion-reduce:transform-none";
@@ -53,7 +53,7 @@ const socialButton =
 function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-navy/90 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
       <nav aria-label="Main" className={`${container} relative flex items-center justify-between py-4`}>
         <a href="#home" className="font-mono text-lg font-bold">
           saba<span className="text-accent">.</span>hameed
@@ -67,7 +67,7 @@ function Header() {
         >
           {open ? "Close" : "Menu"}
         </button>
-        <ul id="nav-menu" className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] flex-col gap-1 overflow-y-auto border-b border-border bg-navy px-4 pb-4 md:static md:flex md:max-h-none md:flex-row md:overflow-visible md:border-0 md:bg-transparent md:p-0`}>
+        <ul id="nav-menu" className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] flex-col gap-1 overflow-y-auto border-b border-border bg-background px-4 pb-4 md:static md:flex md:max-h-none md:flex-row md:overflow-visible md:border-0 md:bg-transparent md:p-0`}>
           {navItems.map((n) => (
             <li key={n.id}>
               <a
@@ -103,11 +103,11 @@ function Index() {
               A BS Cyber Security student learning security, networking and web development.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#projects" className="rounded-md bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition hover:opacity-90">View Projects</a>
+              <a href="#projects" className="rounded-md bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition hover:bg-foreground">View Projects</a>
               <a href="#contact" className="rounded-md border border-primary px-5 py-3 text-sm font-semibold text-primary transition hover:bg-primary/10">Contact Me</a>
             </div>
           </div>
-          <div className="overflow-hidden rounded-xl border border-border bg-navy shadow-2xl">
+          <div className="surface-ink overflow-hidden rounded-xl border border-border bg-navy shadow-2xl">
             <div className="flex items-center gap-2 border-b border-border px-4 py-3" aria-hidden="true">
               <span className="h-3 w-3 rounded-full bg-destructive/80" />
               <span className="h-3 w-3 rounded-full bg-primary/60" />
@@ -137,7 +137,7 @@ function Index() {
               <h3 className="font-semibold">Interests</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {interests.map((i) => (
-                  <li key={i} className="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-sm text-accent">{i}</li>
+                  <li key={i} className="rounded-full border border-sage bg-sage/20 px-3 py-1 text-sm text-accent">{i}</li>
                 ))}
               </ul>
             </div>
@@ -147,14 +147,14 @@ function Index() {
         <section id="education" className={section}>
           <Heading n="02" label="education" title="Education" />
           <article className={`${card} relative p-6 sm:p-8`}>
-            <div className="absolute inset-y-6 left-0 w-1 rounded-r bg-accent" aria-hidden="true" />
+            <div className="absolute inset-y-6 left-0 w-1 rounded-r bg-sage" aria-hidden="true" />
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
               <div className="min-w-0">
                 <h3 className="text-xl font-bold">BS Cyber Security</h3>
                 <p className="mt-1 text-muted-foreground">Air University, Islamabad</p>
                 <p className="mt-3 text-sm text-muted-foreground">Currently in: First Semester</p>
               </div>
-              <span className="w-fit shrink-0 rounded-full border border-primary/50 px-3 py-1 font-mono text-sm text-primary">2026 – Present</span>
+              <span className="w-fit shrink-0 rounded-full border border-peach bg-peach/40 px-3 py-1 font-mono text-sm text-foreground">2026 – Present</span>
             </div>
           </article>
         </section>
@@ -163,9 +163,9 @@ function Index() {
           <Heading n="03" label="skills" title="Skills I'm Developing" />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {skillGroups.map((g) => (
-              <article key={g.title} className="flex h-full flex-col rounded-2xl border border-border bg-navy p-6 sm:p-7">
+              <article key={g.title} className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 sm:p-7">
                 <div className="flex items-center gap-4">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-accent/30 bg-accent/10 text-accent" aria-hidden="true">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-sage bg-sage/20 text-accent" aria-hidden="true">
                     <g.icon className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
@@ -248,7 +248,7 @@ function Index() {
           </div>
         </section>
       </main>
-      <footer className="border-t border-border bg-navy">
+      <footer className="surface-ink border-t border-border bg-navy">
         <div className={`${container} flex flex-col items-center gap-4 py-6 text-center text-sm text-muted-foreground`}>
           <div className="flex items-center gap-2">
             {socialLinks.map((s) => (

@@ -31,3 +31,8 @@ use the editor.
 
 ## Portfolio presentation
 - Keep section spacing and project-card geometry in shared presentation constants in `src/routes/index.tsx` so all sections and both project states stay visually consistent.
+
+## Color theme
+- All colors come from tokens in `src/styles.css`; components never hard-code colors. Why: one place to retheme.
+- Text-colored tokens (`accent`, `primary`, `skill`, `muted-foreground`) must pass WCAG AA on the page background; purely decorative tints use `sage` and `peach` (borders, chip fills) with a text token on top. Why: the light decorative shades fail as text.
+- Dark panels (terminal card, footer) add the `surface-ink` class, which re-points text and accent tokens for a dark surface. Why: keeps component classes identical on light and dark surfaces.
