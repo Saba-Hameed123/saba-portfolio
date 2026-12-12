@@ -1,4 +1,4 @@
-import { Globe, ShieldCheck, Wrench, type LucideIcon } from "lucide-react";
+import { Github, Globe, Linkedin, ShieldCheck, Wrench, type LucideIcon } from "lucide-react";
 
 export const navItems = [
   { id: "home", label: "Home" },
@@ -48,5 +48,13 @@ export const skillGroups: {
 
 export const interests = ["Cyber Security", "Networking", "Web Development"];
 
-// Placeholder: replace with your real public link.
-export const contactLink = "https://github.com/your-username";
+export const socialLinks: { label: string; href: string; icon: LucideIcon }[] = [
+  { label: "GitHub", href: "https://github.com/Saba-Hameed123", icon: Github },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/saba-hameed-66499241a",
+    icon: Linkedin,
+  },
+];
+
+export const projectRepoLink = "https://github.com/Saba-Hameed123/saba-portfolio12";

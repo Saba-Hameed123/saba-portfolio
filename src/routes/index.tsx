@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { navItems, skillGroups, interests, contactLink, type Stage } from "@/components/portfolio/data";
+import { navItems, skillGroups, interests, socialLinks, projectRepoLink, type Stage } from "@/components/portfolio/data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,6 +47,9 @@ const stageStyle: Record<Stage, string> = {
 const card = "rounded-xl border border-border bg-card transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 motion-reduce:transform-none";
 const projectCard = `${card} flex min-h-80 flex-col p-6 sm:p-8`;
 
+const socialButton =
+  "flex min-h-11 items-center gap-2.5 rounded-xl border border-border bg-card px-5 py-3 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:bg-accent/5 hover:text-accent motion-reduce:transform-none";
+
 function Header() {
   const [open, setOpen] = useState(false);
   return (
@@ -82,24 +85,6 @@ function Header() {
   );
 }
 
-function CopyButton({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        void navigator.clipboard.writeText(text).then(() => {
-          setCopied(true);
-          setTimeout(() => setCopied(false), 2000);
-        });
-      }}
-      className="shrink-0 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition hover:opacity-90"
-    >
-      {copied ? "Copied!" : "Copy"}
-    </button>
-  );
-}
-
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -115,7 +100,7 @@ function Index() {
               Hi, I'm <span className="mt-2 block text-accent">Saba Hameed</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              A first-semester BS Cyber Security student learning security, networking and web development.
+              A BS Cyber Security student learning security, networking and web development.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#projects" className="rounded-md bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition hover:opacity-90">View Projects</a>
@@ -219,7 +204,14 @@ function Index() {
                   <li key={t} className="rounded bg-secondary px-2 py-0.5 font-mono text-xs text-secondary-foreground">{t}</li>
                 ))}
               </ul>
-              <a href="#home" className="mt-6 w-fit rounded-md border border-accent px-4 py-2 text-sm font-semibold text-accent transition hover:bg-accent/10">View Project ↗</a>
+              <a
+                href={projectRepoLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 w-fit rounded-md border border-accent px-4 py-2 text-sm font-semibold text-accent transition hover:bg-accent/10"
+              >
+                View on GitHub
+              </a>
             </article>
             <article className={`${projectCard} border-dashed`}>
               <p className="font-mono text-xs text-primary">// future project</p>
@@ -239,18 +231,40 @@ function Index() {
         <section id="contact" className={section}>
           <Heading n="06" label="contact" title="Get in Touch" />
           <p className="max-w-xl text-muted-foreground">Instructors, classmates and internship reviewers are welcome to reach out.</p>
-          <div className={`${card} mt-8 grid max-w-xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4`}>
-            <a href={contactLink} target="_blank" rel="noopener noreferrer" className="min-w-0 truncate font-mono text-sm text-primary underline-offset-4 hover:underline">
-              {contactLink.replace("https://", "")}
-            </a>
-            <CopyButton text={contactLink} />
+          <div className="mt-8 flex flex-wrap gap-3">
+            {socialLinks.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={socialButton}
+              >
+                <s.icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span>{s.label}</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ))}
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">Placeholder link — replace with a real public profile.</p>
         </section>
       </main>
       <footer className="border-t border-border bg-navy">
-        <div className={`${container} py-6 text-center text-sm text-muted-foreground`}>
-          © {new Date().getFullYear()} Saba Hameed · Built for the CS181L ICT Lab
+        <div className={`${container} flex flex-col items-center gap-4 py-6 text-center text-sm text-muted-foreground`}>
+          <div className="flex items-center gap-2">
+            {socialLinks.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${s.label} (opens in a new tab)`}
+                className="grid h-11 w-11 place-items-center rounded-lg border border-border transition duration-200 hover:border-accent/60 hover:text-accent"
+              >
+                <s.icon className="h-5 w-5" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+          <p>© {new Date().getFullYear()} Saba Hameed · Built for the CS181L ICT Lab</p>
         </div>
       </footer>
     </div>
