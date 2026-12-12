@@ -14,5 +14,12 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // Emit the complete portfolio as static HTML; section links remain native anchors.
+    pages: [{ path: "/" }],
+    prerender: { enabled: true, autoStaticPathsDiscovery: false },
+  },
+  nitro: {
+    // Netlify publishes .output/public, which contains index.html and the client assets.
+    preset: "static",
   },
 });
